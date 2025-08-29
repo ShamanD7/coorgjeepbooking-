@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coorg Jeep Safari</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts -->
+  <link href="https://docs.google.com/spreadsheets/d/1ZuKjbK0-5g6XH8taKtp7KIw-8sojhKzV1RJdX0CVCps/edit?gid=0#gid=0" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Welcome to Coorg Jeep Safari</h1>
+      <p>Adventure through the hills of Coorg with our thrilling Jeep rides!</p>
+      <a href="#booking" class="btn"> Book Now</a>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about">
+    <h2>🌿 About Us</h2>
+    <p>
+      Experience the lush greenery, misty mountains, and off-road trails of Coorg with our 
+      professional Jeep Safari. Perfect for nature lovers and thrill seekers!
+    </p>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="gallery">
+    <h2>📸 Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://i.ytimg.com/vi/kQVf9XB6tII/maxresdefault.jpg" alt="Coorg Scenery">
+      <img src="https://d26dp53kz39178.cloudfront.net/media/uploads/products/5_Mandalpatti_Jeep_Safari-1694155930733.webp" alt="Jeep Safari">
+      <img src="https://oto365.net/uploads/news/2023/09/10/7822/Jeep-off-roading.webp" alt="Offroad Jeep">
+    </div>
+  </section>
+
+  <!-- BOOKING SECTION -->
+  <section id="booking">
+    <h2>📅 Book Your Safari</h2>
+    <form id="booking-form">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="tel" name="phone" placeholder="Your Phone Number" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="date" name="date" required>
+      <button type="submit">Confirm Booking</button>
+    </form>
+    <p class="call-text">📞 Or call us directly: <a href="tel:+919742042141">+91 97420 42141</a></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Coorg Jeep Safari. All Rights Reserved.</p>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/919742042141" class="whatsapp-float" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+  <!-- SCRIPT TO SEND DATA TO GOOGLE SHEETS -->
+  <script>
+    const scriptURL = 'https://docs.google.com/spreadsheets/d/1ZuKjbK0-5g6XH8taKtp7KIw-8sojhKzV1RJdX0CVCps/edit?gid=0#gid=0'; // Replace with your Apps Script URL
+    const form = document.getElementById('booking-form');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+
+      fetch(scriptURL, { method: 'POST', body: formData })
+        .then(response => {
+          alert("✅ Your Jeep Safari booking request has been submitted!");
+          form.reset();
+        })
+        .catch(error => {
+          console.error('Error!', error.message);
+          alert("❌ Something went wrong. Please try again.");
+        });
+    });
+  </script>
+
+</body>
+</html>
